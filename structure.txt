@@ -1,0 +1,72 @@
+pm_copilot/
+│
+├── app.py                       # FastAPI entrypoint (or Flask)
+├── orchestrator.py              # Core loop controller
+├── state_manager.py             # State storage (in-memory → Redis later)
+│
+├── agents/
+│   ├── __init__.py
+│   ├── evaluator.py             # Scores idea, returns JSON
+│   ├── question_generator.py    # Generates next question
+│   ├── synthesizer.py           # Creates final PRD
+│   └── prompts/
+│       ├── evaluator_prompt.txt
+│       ├── question_generator_prompt.txt
+│       └── synthesizer_prompt.txt
+│
+├── models/
+│   └── schemas.py               # Pydantic models for JSON contracts
+│
+└── utils/
+    ├── logger.py                # Optional
+    └── llm_client.py            # Wrapper for OpenAI/Nvidia API
+
+
+
+
+
+
+127.0.0.1:6379> GET test123
+"{\"idea_summary\": \"The user's initial idea 'X' is a solution aiming to solve 'problem Y'.\", \"constraints\": [], \"gaps\": [\"What exactly is 'problem Y'?\", \"Who is the target user for 'X'?\", \"What is the core functionality or main feature of 'X'?\", \"What are the expected benefits or outcomes of 'X'?\"], \"contradictions\": [], \"maturity_score\": 45, \"history\": [\"my idea is X\", \"my idea is X\", \"It solves problem Y.\", \"It solves problem Y.\"], \"conversation_summary\": \"\", \"message_count\": 4}"
+127.0.0.1:6379> 
+
+
+
+src/
+  api/
+    client.js
+    sessions.js
+    messages.js
+    state.js
+
+  components/
+    Sidebar/
+      SessionList.jsx
+      SessionItem.jsx
+      NewSessionButton.jsx
+
+    Chat/
+      ChatWindow.jsx
+      ChatBubbleUser.jsx
+      ChatBubbleAssistant.jsx
+      MessageComposer.jsx
+
+    SystemState/
+      ScoreCard.jsx
+      ModeBadge.jsx
+      GapsList.jsx
+
+  hooks/
+    useChat.js
+    useSession.js
+     
+
+  store/
+    chatStore.js
+
+  pages/
+    Home.jsx
+    SessionPage.jsx
+
+  App.jsx
+  main.jsx
